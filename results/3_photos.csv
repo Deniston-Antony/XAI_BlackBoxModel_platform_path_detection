@@ -1,4 +1,4 @@
-photo,split,superpixels,region_share,f_original,f_blurred
+photo,split,superpixels,region_share,f_original,f_hidden
 ADE_val_00000794,pilot,60,0.0582,0.8259,0.0000
 ADE_val_00000595,pilot,73,0.0256,0.6118,0.0000
 ADE_val_00000818,pilot,64,0.0395,0.5869,0.0000

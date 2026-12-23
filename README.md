@@ -118,6 +118,8 @@ python -m pytest                   # checks of the building blocks
 
 `run_all.py` downloads 967 MB once, keeps 93 MB, and then takes about 20 minutes on an Apple M2 Pro (about three times as long without its GPU). Once the earlier stages have run, each stage can also be repeated on its own, for example `python step6_surface_or_context.py`. All settings are in [config.py](config.py).
 
+The random seeds and the model version are fixed. A second full run from a fresh clone, on Python 3.14 instead of 3.11, gave identical result files.
+
 The tests check, among other things, that SHAP finds the right answer in small games whose Shapley values are known by hand, that the values add up, and that hiding a patch changes nothing outside that patch.
 
 ## Using the same setup for LIME
