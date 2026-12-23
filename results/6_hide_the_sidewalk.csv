@@ -1,0 +1,301 @@
+hidden_with,shown,f,hidden_area,photo
+blur,"without sidewalk, margin 0",0.6159,0.0246,ADE_val_00000801
+blur,only sidewalk,0.0019,0.9754,ADE_val_00000801
+blur,"without sidewalk, margin 16",0.0289,0.0502,ADE_val_00000801
+blur,"without sidewalk, margin 32",0.0726,0.0813,ADE_val_00000801
+blur,"without sidewalk, margin 64",0.0104,0.1615,ADE_val_00000801
+mean colour,"without sidewalk, margin 0",0.1187,0.0246,ADE_val_00000801
+mean colour,only sidewalk,0.0003,0.9754,ADE_val_00000801
+mean colour,"without sidewalk, margin 16",0.0078,0.0502,ADE_val_00000801
+mean colour,"without sidewalk, margin 32",0.0124,0.0813,ADE_val_00000801
+mean colour,"without sidewalk, margin 64",0.0005,0.1615,ADE_val_00000801
+blur,"without sidewalk, margin 0",0.5193,0.0223,ADE_val_00000827
+blur,only sidewalk,0.0008,0.9777,ADE_val_00000827
+blur,"without sidewalk, margin 16",0.2274,0.0913,ADE_val_00000827
+blur,"without sidewalk, margin 32",0.0368,0.1610,ADE_val_00000827
+blur,"without sidewalk, margin 64",0.0042,0.2977,ADE_val_00000827
+mean colour,"without sidewalk, margin 0",0.3795,0.0223,ADE_val_00000827
+mean colour,only sidewalk,0.0003,0.9777,ADE_val_00000827
+mean colour,"without sidewalk, margin 16",0.1120,0.0913,ADE_val_00000827
+mean colour,"without sidewalk, margin 32",0.1714,0.1610,ADE_val_00000827
+mean colour,"without sidewalk, margin 64",0.0102,0.2977,ADE_val_00000827
+blur,"without sidewalk, margin 0",0.4640,0.0674,ADE_val_00000842
+blur,only sidewalk,0.0003,0.9326,ADE_val_00000842
+blur,"without sidewalk, margin 16",0.4943,0.1390,ADE_val_00000842
+blur,"without sidewalk, margin 32",0.0671,0.2121,ADE_val_00000842
+blur,"without sidewalk, margin 64",0.0062,0.3536,ADE_val_00000842
+mean colour,"without sidewalk, margin 0",0.6080,0.0674,ADE_val_00000842
+mean colour,only sidewalk,0.0018,0.9326,ADE_val_00000842
+mean colour,"without sidewalk, margin 16",0.2899,0.1390,ADE_val_00000842
+mean colour,"without sidewalk, margin 32",0.0363,0.2121,ADE_val_00000842
+mean colour,"without sidewalk, margin 64",0.2408,0.3536,ADE_val_00000842
+blur,"without sidewalk, margin 0",0.6759,0.1918,ADE_val_00001856
+blur,only sidewalk,0.2346,0.8082,ADE_val_00001856
+blur,"without sidewalk, margin 16",0.3515,0.2654,ADE_val_00001856
+blur,"without sidewalk, margin 32",0.0468,0.3346,ADE_val_00001856
+blur,"without sidewalk, margin 64",0.0047,0.4793,ADE_val_00001856
+mean colour,"without sidewalk, margin 0",0.4121,0.1918,ADE_val_00001856
+mean colour,only sidewalk,0.1037,0.8082,ADE_val_00001856
+mean colour,"without sidewalk, margin 16",0.0539,0.2654,ADE_val_00001856
+mean colour,"without sidewalk, margin 32",0.0447,0.3346,ADE_val_00001856
+mean colour,"without sidewalk, margin 64",0.0261,0.4793,ADE_val_00001856
+blur,"without sidewalk, margin 0",0.4140,0.0328,ADE_val_00000995
+blur,only sidewalk,0.0023,0.9672,ADE_val_00000995
+blur,"without sidewalk, margin 16",0.2128,0.0865,ADE_val_00000995
+blur,"without sidewalk, margin 32",0.0090,0.1530,ADE_val_00000995
+blur,"without sidewalk, margin 64",0.0003,0.3014,ADE_val_00000995
+mean colour,"without sidewalk, margin 0",0.3823,0.0328,ADE_val_00000995
+mean colour,only sidewalk,0.0001,0.9672,ADE_val_00000995
+mean colour,"without sidewalk, margin 16",0.0760,0.0865,ADE_val_00000995
+mean colour,"without sidewalk, margin 32",0.0208,0.1530,ADE_val_00000995
+mean colour,"without sidewalk, margin 64",0.0000,0.3014,ADE_val_00000995
+blur,"without sidewalk, margin 0",0.0621,0.0737,ADE_val_00001203
+blur,only sidewalk,0.0021,0.9263,ADE_val_00001203
+blur,"without sidewalk, margin 16",0.0050,0.1385,ADE_val_00001203
+blur,"without sidewalk, margin 32",0.0014,0.2020,ADE_val_00001203
+blur,"without sidewalk, margin 64",0.0132,0.3284,ADE_val_00001203
+mean colour,"without sidewalk, margin 0",0.2800,0.0737,ADE_val_00001203
+mean colour,only sidewalk,0.0099,0.9263,ADE_val_00001203
+mean colour,"without sidewalk, margin 16",0.1438,0.1385,ADE_val_00001203
+mean colour,"without sidewalk, margin 32",0.0063,0.2020,ADE_val_00001203
+mean colour,"without sidewalk, margin 64",0.0014,0.3284,ADE_val_00001203
+blur,"without sidewalk, margin 0",0.3597,0.0440,ADE_val_00000791
+blur,only sidewalk,0.0010,0.9560,ADE_val_00000791
+blur,"without sidewalk, margin 16",0.0074,0.1195,ADE_val_00000791
+blur,"without sidewalk, margin 32",0.0266,0.1863,ADE_val_00000791
+blur,"without sidewalk, margin 64",0.0001,0.3160,ADE_val_00000791
+mean colour,"without sidewalk, margin 0",0.3548,0.0440,ADE_val_00000791
+mean colour,only sidewalk,0.0006,0.9560,ADE_val_00000791
+mean colour,"without sidewalk, margin 16",0.0008,0.1195,ADE_val_00000791
+mean colour,"without sidewalk, margin 32",0.0069,0.1863,ADE_val_00000791
+mean colour,"without sidewalk, margin 64",0.0001,0.3160,ADE_val_00000791
+blur,"without sidewalk, margin 0",0.1902,0.1489,ADE_val_00001291
+blur,only sidewalk,0.0033,0.8511,ADE_val_00001291
+blur,"without sidewalk, margin 16",0.0125,0.2685,ADE_val_00001291
+blur,"without sidewalk, margin 32",0.0052,0.3469,ADE_val_00001291
+blur,"without sidewalk, margin 64",0.0012,0.4818,ADE_val_00001291
+mean colour,"without sidewalk, margin 0",0.4791,0.1489,ADE_val_00001291
+mean colour,only sidewalk,0.0106,0.8511,ADE_val_00001291
+mean colour,"without sidewalk, margin 16",0.1357,0.2685,ADE_val_00001291
+mean colour,"without sidewalk, margin 32",0.0158,0.3469,ADE_val_00001291
+mean colour,"without sidewalk, margin 64",0.0895,0.4818,ADE_val_00001291
+blur,"without sidewalk, margin 0",0.8159,0.1154,ADE_val_00001853
+blur,only sidewalk,0.0070,0.8846,ADE_val_00001853
+blur,"without sidewalk, margin 16",0.3306,0.1547,ADE_val_00001853
+blur,"without sidewalk, margin 32",0.0075,0.1992,ADE_val_00001853
+blur,"without sidewalk, margin 64",0.0011,0.2988,ADE_val_00001853
+mean colour,"without sidewalk, margin 0",0.3772,0.1154,ADE_val_00001853
+mean colour,only sidewalk,0.0326,0.8846,ADE_val_00001853
+mean colour,"without sidewalk, margin 16",0.1565,0.1547,ADE_val_00001853
+mean colour,"without sidewalk, margin 32",0.0674,0.1992,ADE_val_00001853
+mean colour,"without sidewalk, margin 64",0.0007,0.2988,ADE_val_00001853
+blur,"without sidewalk, margin 0",0.3394,0.0228,ADE_val_00001792
+blur,only sidewalk,0.0003,0.9772,ADE_val_00001792
+blur,"without sidewalk, margin 16",0.0889,0.0796,ADE_val_00001792
+blur,"without sidewalk, margin 32",0.1406,0.1436,ADE_val_00001792
+blur,"without sidewalk, margin 64",0.0006,0.2831,ADE_val_00001792
+mean colour,"without sidewalk, margin 0",0.4111,0.0228,ADE_val_00001792
+mean colour,only sidewalk,0.0002,0.9772,ADE_val_00001792
+mean colour,"without sidewalk, margin 16",0.1452,0.0796,ADE_val_00001792
+mean colour,"without sidewalk, margin 32",0.0703,0.1436,ADE_val_00001792
+mean colour,"without sidewalk, margin 64",0.0099,0.2831,ADE_val_00001792
+blur,"without sidewalk, margin 0",0.1301,0.1949,ADE_val_00001006
+blur,only sidewalk,0.0043,0.8051,ADE_val_00001006
+blur,"without sidewalk, margin 16",0.0149,0.3137,ADE_val_00001006
+blur,"without sidewalk, margin 32",0.0126,0.4010,ADE_val_00001006
+blur,"without sidewalk, margin 64",0.0044,0.5164,ADE_val_00001006
+mean colour,"without sidewalk, margin 0",0.1901,0.1949,ADE_val_00001006
+mean colour,only sidewalk,0.2274,0.8051,ADE_val_00001006
+mean colour,"without sidewalk, margin 16",0.0439,0.3137,ADE_val_00001006
+mean colour,"without sidewalk, margin 32",0.0052,0.4010,ADE_val_00001006
+mean colour,"without sidewalk, margin 64",0.0019,0.5164,ADE_val_00001006
+blur,"without sidewalk, margin 0",0.5605,0.1521,ADE_val_00000828
+blur,only sidewalk,0.0163,0.8479,ADE_val_00000828
+blur,"without sidewalk, margin 16",0.3842,0.2238,ADE_val_00000828
+blur,"without sidewalk, margin 32",0.0622,0.2871,ADE_val_00000828
+blur,"without sidewalk, margin 64",0.0125,0.3768,ADE_val_00000828
+mean colour,"without sidewalk, margin 0",0.3489,0.1521,ADE_val_00000828
+mean colour,only sidewalk,0.0429,0.8479,ADE_val_00000828
+mean colour,"without sidewalk, margin 16",0.2052,0.2238,ADE_val_00000828
+mean colour,"without sidewalk, margin 32",0.0727,0.2871,ADE_val_00000828
+mean colour,"without sidewalk, margin 64",0.0077,0.3768,ADE_val_00000828
+blur,"without sidewalk, margin 0",0.0405,0.1075,ADE_val_00000784
+blur,only sidewalk,0.0598,0.8925,ADE_val_00000784
+blur,"without sidewalk, margin 16",0.1201,0.1628,ADE_val_00000784
+blur,"without sidewalk, margin 32",0.0704,0.2253,ADE_val_00000784
+blur,"without sidewalk, margin 64",0.0125,0.3515,ADE_val_00000784
+mean colour,"without sidewalk, margin 0",0.0359,0.1075,ADE_val_00000784
+mean colour,only sidewalk,0.0011,0.8925,ADE_val_00000784
+mean colour,"without sidewalk, margin 16",0.0187,0.1628,ADE_val_00000784
+mean colour,"without sidewalk, margin 32",0.0060,0.2253,ADE_val_00000784
+mean colour,"without sidewalk, margin 64",0.0056,0.3515,ADE_val_00000784
+blur,"without sidewalk, margin 0",0.5577,0.0444,ADE_val_00000838
+blur,only sidewalk,0.0004,0.9556,ADE_val_00000838
+blur,"without sidewalk, margin 16",0.2528,0.0910,ADE_val_00000838
+blur,"without sidewalk, margin 32",0.0309,0.1423,ADE_val_00000838
+blur,"without sidewalk, margin 64",0.0001,0.2626,ADE_val_00000838
+mean colour,"without sidewalk, margin 0",0.4721,0.0444,ADE_val_00000838
+mean colour,only sidewalk,0.0023,0.9556,ADE_val_00000838
+mean colour,"without sidewalk, margin 16",0.2312,0.0910,ADE_val_00000838
+mean colour,"without sidewalk, margin 32",0.0328,0.1423,ADE_val_00000838
+mean colour,"without sidewalk, margin 64",0.0002,0.2626,ADE_val_00000838
+blur,"without sidewalk, margin 0",0.2533,0.0361,ADE_val_00000862
+blur,only sidewalk,0.0037,0.9639,ADE_val_00000862
+blur,"without sidewalk, margin 16",0.1266,0.0916,ADE_val_00000862
+blur,"without sidewalk, margin 32",0.0048,0.1477,ADE_val_00000862
+blur,"without sidewalk, margin 64",0.0001,0.2377,ADE_val_00000862
+mean colour,"without sidewalk, margin 0",0.2088,0.0361,ADE_val_00000862
+mean colour,only sidewalk,0.0012,0.9639,ADE_val_00000862
+mean colour,"without sidewalk, margin 16",0.0433,0.0916,ADE_val_00000862
+mean colour,"without sidewalk, margin 32",0.0046,0.1477,ADE_val_00000862
+mean colour,"without sidewalk, margin 64",0.0002,0.2377,ADE_val_00000862
+blur,"without sidewalk, margin 0",0.6532,0.2268,ADE_val_00000597
+blur,only sidewalk,0.1834,0.7732,ADE_val_00000597
+blur,"without sidewalk, margin 16",0.0662,0.2693,ADE_val_00000597
+blur,"without sidewalk, margin 32",0.1532,0.3056,ADE_val_00000597
+blur,"without sidewalk, margin 64",0.2271,0.3706,ADE_val_00000597
+mean colour,"without sidewalk, margin 0",0.2043,0.2268,ADE_val_00000597
+mean colour,only sidewalk,0.3736,0.7732,ADE_val_00000597
+mean colour,"without sidewalk, margin 16",0.0008,0.2693,ADE_val_00000597
+mean colour,"without sidewalk, margin 32",0.0007,0.3056,ADE_val_00000597
+mean colour,"without sidewalk, margin 64",0.0009,0.3706,ADE_val_00000597
+blur,"without sidewalk, margin 0",0.3683,0.0278,ADE_val_00001858
+blur,only sidewalk,0.0029,0.9722,ADE_val_00001858
+blur,"without sidewalk, margin 16",0.6258,0.0638,ADE_val_00001858
+blur,"without sidewalk, margin 32",0.5410,0.1053,ADE_val_00001858
+blur,"without sidewalk, margin 64",0.2561,0.2024,ADE_val_00001858
+mean colour,"without sidewalk, margin 0",0.1162,0.0278,ADE_val_00001858
+mean colour,only sidewalk,0.0070,0.9722,ADE_val_00001858
+mean colour,"without sidewalk, margin 16",0.1831,0.0638,ADE_val_00001858
+mean colour,"without sidewalk, margin 32",0.1594,0.1053,ADE_val_00001858
+mean colour,"without sidewalk, margin 64",0.0504,0.2024,ADE_val_00001858
+blur,"without sidewalk, margin 0",0.1705,0.1168,ADE_val_00001587
+blur,only sidewalk,0.0156,0.8832,ADE_val_00001587
+blur,"without sidewalk, margin 16",0.0281,0.1526,ADE_val_00001587
+blur,"without sidewalk, margin 32",0.0031,0.1842,ADE_val_00001587
+blur,"without sidewalk, margin 64",0.0113,0.2447,ADE_val_00001587
+mean colour,"without sidewalk, margin 0",0.0420,0.1168,ADE_val_00001587
+mean colour,only sidewalk,0.0556,0.8832,ADE_val_00001587
+mean colour,"without sidewalk, margin 16",0.0021,0.1526,ADE_val_00001587
+mean colour,"without sidewalk, margin 32",0.0001,0.1842,ADE_val_00001587
+mean colour,"without sidewalk, margin 64",0.0000,0.2447,ADE_val_00001587
+blur,"without sidewalk, margin 0",0.0927,0.1385,ADE_val_00001580
+blur,only sidewalk,0.0022,0.8615,ADE_val_00001580
+blur,"without sidewalk, margin 16",0.0024,0.2518,ADE_val_00001580
+blur,"without sidewalk, margin 32",0.0001,0.3437,ADE_val_00001580
+blur,"without sidewalk, margin 64",0.0000,0.5227,ADE_val_00001580
+mean colour,"without sidewalk, margin 0",0.0228,0.1385,ADE_val_00001580
+mean colour,only sidewalk,0.0019,0.8615,ADE_val_00001580
+mean colour,"without sidewalk, margin 16",0.0001,0.2518,ADE_val_00001580
+mean colour,"without sidewalk, margin 32",0.0001,0.3437,ADE_val_00001580
+mean colour,"without sidewalk, margin 64",0.0000,0.5227,ADE_val_00001580
+blur,"without sidewalk, margin 0",0.0438,0.0276,ADE_val_00001428
+blur,only sidewalk,0.0005,0.9724,ADE_val_00001428
+blur,"without sidewalk, margin 16",0.0023,0.0908,ADE_val_00001428
+blur,"without sidewalk, margin 32",0.0000,0.1448,ADE_val_00001428
+blur,"without sidewalk, margin 64",0.0001,0.2381,ADE_val_00001428
+mean colour,"without sidewalk, margin 0",0.0652,0.0276,ADE_val_00001428
+mean colour,only sidewalk,0.0002,0.9724,ADE_val_00001428
+mean colour,"without sidewalk, margin 16",0.0014,0.0908,ADE_val_00001428
+mean colour,"without sidewalk, margin 32",0.0001,0.1448,ADE_val_00001428
+mean colour,"without sidewalk, margin 64",0.0000,0.2381,ADE_val_00001428
+blur,"without sidewalk, margin 0",0.3936,0.0673,ADE_val_00000822
+blur,only sidewalk,0.0046,0.9327,ADE_val_00000822
+blur,"without sidewalk, margin 16",0.3650,0.1446,ADE_val_00000822
+blur,"without sidewalk, margin 32",0.2115,0.2183,ADE_val_00000822
+blur,"without sidewalk, margin 64",0.0513,0.3762,ADE_val_00000822
+mean colour,"without sidewalk, margin 0",0.5169,0.0673,ADE_val_00000822
+mean colour,only sidewalk,0.0136,0.9327,ADE_val_00000822
+mean colour,"without sidewalk, margin 16",0.5145,0.1446,ADE_val_00000822
+mean colour,"without sidewalk, margin 32",0.7579,0.2183,ADE_val_00000822
+mean colour,"without sidewalk, margin 64",0.6106,0.3762,ADE_val_00000822
+blur,"without sidewalk, margin 0",0.5209,0.0234,ADE_val_00001793
+blur,only sidewalk,0.0021,0.9766,ADE_val_00001793
+blur,"without sidewalk, margin 16",0.1775,0.0633,ADE_val_00001793
+blur,"without sidewalk, margin 32",0.0271,0.1165,ADE_val_00001793
+blur,"without sidewalk, margin 64",0.0015,0.2342,ADE_val_00001793
+mean colour,"without sidewalk, margin 0",0.3854,0.0234,ADE_val_00001793
+mean colour,only sidewalk,0.0051,0.9766,ADE_val_00001793
+mean colour,"without sidewalk, margin 16",0.2416,0.0633,ADE_val_00001793
+mean colour,"without sidewalk, margin 32",0.1231,0.1165,ADE_val_00001793
+mean colour,"without sidewalk, margin 64",0.0207,0.2342,ADE_val_00001793
+blur,"without sidewalk, margin 0",0.5155,0.1377,ADE_val_00001808
+blur,only sidewalk,0.1255,0.8623,ADE_val_00001808
+blur,"without sidewalk, margin 16",0.1898,0.2054,ADE_val_00001808
+blur,"without sidewalk, margin 32",0.1095,0.2594,ADE_val_00001808
+blur,"without sidewalk, margin 64",0.1110,0.3527,ADE_val_00001808
+mean colour,"without sidewalk, margin 0",0.2248,0.1377,ADE_val_00001808
+mean colour,only sidewalk,0.0589,0.8623,ADE_val_00001808
+mean colour,"without sidewalk, margin 16",0.1848,0.2054,ADE_val_00001808
+mean colour,"without sidewalk, margin 32",0.0391,0.2594,ADE_val_00001808
+mean colour,"without sidewalk, margin 64",0.0012,0.3527,ADE_val_00001808
+blur,"without sidewalk, margin 0",0.3815,0.0278,ADE_val_00001585
+blur,only sidewalk,0.0002,0.9722,ADE_val_00001585
+blur,"without sidewalk, margin 16",0.3518,0.0929,ADE_val_00001585
+blur,"without sidewalk, margin 32",0.1099,0.1664,ADE_val_00001585
+blur,"without sidewalk, margin 64",0.0000,0.3130,ADE_val_00001585
+mean colour,"without sidewalk, margin 0",0.4119,0.0278,ADE_val_00001585
+mean colour,only sidewalk,0.0000,0.9722,ADE_val_00001585
+mean colour,"without sidewalk, margin 16",0.0740,0.0929,ADE_val_00001585
+mean colour,"without sidewalk, margin 32",0.0018,0.1664,ADE_val_00001585
+mean colour,"without sidewalk, margin 64",0.0001,0.3130,ADE_val_00001585
+blur,"without sidewalk, margin 0",0.1476,0.1014,ADE_val_00001992
+blur,only sidewalk,0.0232,0.8986,ADE_val_00001992
+blur,"without sidewalk, margin 16",0.1042,0.1427,ADE_val_00001992
+blur,"without sidewalk, margin 32",0.0333,0.1859,ADE_val_00001992
+blur,"without sidewalk, margin 64",0.0485,0.2832,ADE_val_00001992
+mean colour,"without sidewalk, margin 0",0.3436,0.1014,ADE_val_00001992
+mean colour,only sidewalk,0.1273,0.8986,ADE_val_00001992
+mean colour,"without sidewalk, margin 16",0.1612,0.1427,ADE_val_00001992
+mean colour,"without sidewalk, margin 32",0.0458,0.1859,ADE_val_00001992
+mean colour,"without sidewalk, margin 64",0.1269,0.2832,ADE_val_00001992
+blur,"without sidewalk, margin 0",0.1083,0.1417,ADE_val_00000810
+blur,only sidewalk,0.0203,0.8583,ADE_val_00000810
+blur,"without sidewalk, margin 16",0.1301,0.1817,ADE_val_00000810
+blur,"without sidewalk, margin 32",0.1168,0.2135,ADE_val_00000810
+blur,"without sidewalk, margin 64",0.0071,0.2767,ADE_val_00000810
+mean colour,"without sidewalk, margin 0",0.1238,0.1417,ADE_val_00000810
+mean colour,only sidewalk,0.8152,0.8583,ADE_val_00000810
+mean colour,"without sidewalk, margin 16",0.0173,0.1817,ADE_val_00000810
+mean colour,"without sidewalk, margin 32",0.0008,0.2135,ADE_val_00000810
+mean colour,"without sidewalk, margin 64",0.0001,0.2767,ADE_val_00000810
+blur,"without sidewalk, margin 0",0.7772,0.0431,ADE_val_00001209
+blur,only sidewalk,0.0002,0.9569,ADE_val_00001209
+blur,"without sidewalk, margin 16",0.6630,0.1118,ADE_val_00001209
+blur,"without sidewalk, margin 32",0.2889,0.1758,ADE_val_00001209
+blur,"without sidewalk, margin 64",0.0073,0.2595,ADE_val_00001209
+mean colour,"without sidewalk, margin 0",0.7097,0.0431,ADE_val_00001209
+mean colour,only sidewalk,0.0003,0.9569,ADE_val_00001209
+mean colour,"without sidewalk, margin 16",0.2240,0.1118,ADE_val_00001209
+mean colour,"without sidewalk, margin 32",0.2089,0.1758,ADE_val_00001209
+mean colour,"without sidewalk, margin 64",0.0083,0.2595,ADE_val_00001209
+blur,"without sidewalk, margin 0",0.5356,0.0920,ADE_val_00000786
+blur,only sidewalk,0.0315,0.9080,ADE_val_00000786
+blur,"without sidewalk, margin 16",0.2054,0.1589,ADE_val_00000786
+blur,"without sidewalk, margin 32",0.0249,0.2316,ADE_val_00000786
+blur,"without sidewalk, margin 64",0.0074,0.3645,ADE_val_00000786
+mean colour,"without sidewalk, margin 0",0.3105,0.0920,ADE_val_00000786
+mean colour,only sidewalk,0.0351,0.9080,ADE_val_00000786
+mean colour,"without sidewalk, margin 16",0.4548,0.1589,ADE_val_00000786
+mean colour,"without sidewalk, margin 32",0.2714,0.2316,ADE_val_00000786
+mean colour,"without sidewalk, margin 64",0.0644,0.3645,ADE_val_00000786
+blur,"without sidewalk, margin 0",0.4512,0.0682,ADE_val_00001842
+blur,only sidewalk,0.0460,0.9318,ADE_val_00001842
+blur,"without sidewalk, margin 16",0.0569,0.1449,ADE_val_00001842
+blur,"without sidewalk, margin 32",0.0256,0.2123,ADE_val_00001842
+blur,"without sidewalk, margin 64",0.0066,0.3271,ADE_val_00001842
+mean colour,"without sidewalk, margin 0",0.2742,0.0682,ADE_val_00001842
+mean colour,only sidewalk,0.0038,0.9318,ADE_val_00001842
+mean colour,"without sidewalk, margin 16",0.0468,0.1449,ADE_val_00001842
+mean colour,"without sidewalk, margin 32",0.0053,0.2123,ADE_val_00001842
+mean colour,"without sidewalk, margin 64",0.0293,0.3271,ADE_val_00001842
+blur,"without sidewalk, margin 0",0.4637,0.0265,ADE_val_00000858
+blur,only sidewalk,0.0047,0.9735,ADE_val_00000858
+blur,"without sidewalk, margin 16",0.0930,0.0703,ADE_val_00000858
+blur,"without sidewalk, margin 32",0.0059,0.1238,ADE_val_00000858
+blur,"without sidewalk, margin 64",0.0000,0.2666,ADE_val_00000858
+mean colour,"without sidewalk, margin 0",0.2347,0.0265,ADE_val_00000858
+mean colour,only sidewalk,0.0006,0.9735,ADE_val_00000858
+mean colour,"without sidewalk, margin 16",0.0398,0.0703,ADE_val_00000858
+mean colour,"without sidewalk, margin 32",0.0093,0.1238,ADE_val_00000858
+mean colour,"without sidewalk, margin 64",0.0002,0.2666,ADE_val_00000858

@@ -1,0 +1,8 @@
+# The ADE20K photos are free to download, but not ours to redistribute
+data/
+results/heatmaps/
+
+.venv/
+__pycache__/
+.pytest_cache/
+.DS_Store
