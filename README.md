@@ -38,12 +38,12 @@ Each stage is one short script. Its first lines state the goal, input, method an
 |---|---|---|
 | 1. [Get the data](step1_download_data.py) | The same data on every computer | Download ADE20K (SceneParse150) and keep its 2,000 labelled validation photos |
 | 2. [Check the model](step2_check_model.py) | Is it good enough to be worth explaining? | Compare its labels with human labels on all 520 photos with road, sidewalk or path |
-| 3. [Prepare features](step3_prepare_features.py) | Turn "150 classes per pixel" into one number and 50–100 features | Pick 5 pilot and 30 evaluation photos at random, cut them into superpixels, define f |
+| 3. [Prepare features](step3_prepare_features.py) | Turn "150 classes per pixel" into one number and 50–100 features | Pick 5 pilot and 30 evaluation photos at random from the 148 that show enough road and sidewalk, cut them into superpixels, define f |
 | 4. [Explain with SHAP](step4_explain_shap.py) | Give every patch its fair share of the score | Reveal patches one by one in random order and record how much each one changes f |
 | 5. [Test the explanations](step5_test_explanations.py) | Do the highlighted patches really matter? | Hide the top patches, and compare with random patches and with the sidewalk itself |
 | 6. [Surface or context?](step6_surface_or_context.py) | Answer the question | Add up the SHAP credit per object, then hide the sidewalk itself as a cross-check |
 
-**How SHAP works here.** Think of the patches as players in a team and of f as the team's score. Start with everything hidden and let the players join one by one, in random order. Each player earns the change in score at the moment they join. Averaged over many orders, this is the player's Shapley value φ. The values add up exactly:
+**How SHAP works here.** Think of the patches as players in a team and of f as the team's score. Start with everything hidden and let the players join one by one, in random order. Each player earns the change in score at the moment they join. Averaged over all possible orders, this is the player's Shapley value φ. There are far too many orders to try them all, so SHAP takes a random sample: here 6 to 8 orders per photo, each played forwards and backwards. The values still add up exactly:
 
 > φ₁ + φ₂ + … + φₙ = f(untouched photo) − f(everything hidden)
 
@@ -61,7 +61,7 @@ SHAP estimates its values from random orders, so two runs differ. If they differ
 
 <img src="results/figures/4_budget_check.png" width="480" alt="Agreement of two SHAP runs for two estimators and three budgets">
 
-For the same 1,000 masked copies per photo, two runs of the well-known Kernel SHAP agree at a rank correlation of only 0.62. Permutation SHAP reaches 0.84, so we use that. One explanation takes about 12 seconds on an Apple M2 Pro.
+With the same budget of 1,000 masked copies per photo (one model call each), two runs of the well-known Kernel SHAP agree at a rank correlation of only 0.62. Permutation SHAP reaches 0.84, so we use that. One explanation takes about 12 seconds on an Apple M2 Pro.
 
 ### Stage 5: the highlighted patches really matter
 
@@ -85,7 +85,7 @@ For the same 1,000 masked copies per photo, two runs of the well-known Kernel SH
 
 The sidewalk covers 9% of the photos but earns 31% of the credit, more than any other object. Buildings (26%) and road (22%) follow. Vehicles (6%) and people (2%) add little, partly because they are small.
 
-Where the patches lie matters more than what they show: 31% of the credit falls on patches on the sidewalk, 37% on patches at its edge, and 31% on patches further away, although those cover 76% of the photo.
+Closeness matters. Patches on the sidewalk earn 31% of the credit and patches at its edge 37%, although together they cover only a quarter of the photo. The other three quarters share the remaining 31%.
 
 To cross-check this without SHAP, we hid the sidewalk itself:
 
@@ -99,7 +99,7 @@ Chosen by rule, not by hand: the photos where SHAP beats random patches the most
 
 <img src="results/figures/6_examples.png" width="760" alt="Three example photos with SHAP heatmaps and the top patches hidden">
 
-In the worst case SHAP highlights trees and a pole. Hiding them hardly changes the score, because the large, clear sidewalk is still visible.
+In the worst case SHAP highlights trees and a pole. Hiding them hardly changes the score, most likely because so much of the large, clear sidewalk is still visible.
 
 ## Run it yourself
 
@@ -116,7 +116,7 @@ python run_all.py                  # all six stages
 python -m pytest                   # checks of the building blocks
 ```
 
-`run_all.py` downloads 967 MB once, keeps 93 MB, and then takes about 20 minutes on an Apple M2 Pro (about three times as long without its GPU). Every stage can also be run on its own, for example `python step6_surface_or_context.py`. All settings are in [config.py](config.py).
+`run_all.py` downloads 967 MB once, keeps 93 MB, and then takes about 20 minutes on an Apple M2 Pro (about three times as long without its GPU). Once the earlier stages have run, each stage can also be repeated on its own, for example `python step6_surface_or_context.py`. All settings are in [config.py](config.py).
 
 The tests check, among other things, that SHAP finds the right answer in small games whose Shapley values are known by hand, that the values add up, and that hiding a patch changes nothing outside that patch.
 

@@ -4,7 +4,8 @@ Goal   : give every superpixel its fair share of the score.
 Input  : the photos and superpixels from step 3.
 How    : Permutation SHAP. Start with everything hidden and reveal the superpixels one by one
          in a random order. Each superpixel earns the change in f that it causes. Average over
-         many random orders. The budget is fixed: at most 1000 masked copies per photo.
+         6 to 8 random orders, each also played backwards. The budget is fixed: at most
+         1000 masked copies per photo.
 Pilot  : explain 5 photos twice with different random orders. If the two runs disagree,
          the heatmaps are partly noise. Kernel SHAP, the better-known estimator, is tested too.
 Output : results/4_shap_values.csv, results/4_budget_check.csv,
