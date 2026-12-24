@@ -60,7 +60,7 @@ button, .button {
   font: 600 16px/1.2 Overpass, "Segoe UI", Arial, sans-serif; text-decoration: none; cursor: pointer;
 }
 button:hover, .button:hover { border-color: var(--navy); }
-button:disabled { opacity: 0.5; cursor: default; }
+button:disabled, select:disabled { opacity: 0.5; cursor: default; }
 .primary { background: var(--navy); border-color: var(--navy); color: #fff; }
 .primary:hover { background: #22345c; }
 .buttons { display: flex; flex-wrap: wrap; gap: 8px; }

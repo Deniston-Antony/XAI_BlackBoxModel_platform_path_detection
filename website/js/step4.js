@@ -81,18 +81,26 @@ function visibleAt(order, step) { // the first half reveals the patches, the sec
   return visible;
 }
 
+// The drop-down with the orders. The reader's choice stays while SHAP adds more orders.
+function listOrders(count) {
+  const select = $("#order"), chosenOrder = Math.max(select.selectedIndex, 0);
+  if (select.options.length === count) return;
+  select.replaceChildren(...Array.from({ length: count }, (_, k) => new Option(`${k + 1} of ${count}`, k)));
+  select.selectedIndex = Math.min(chosenOrder, count - 1);
+}
+
 function showPlayer() {
   const shap = shapSoFar();
-  $("#play").disabled = $("#step-on").disabled = $("#step-back").disabled = $("#position").disabled = !shap;
+  for (const id of ["#play", "#step-on", "#step-back", "#position", "#order"]) $(id).disabled = !shap;
+  listOrders(shap?.orders.length ?? nOrders());
   if (!shap) {
     stop();
     draw($("#player"), state.photo.pixels, { grey: true });
     setText("#player-text", "There is no result for these settings yet. Run SHAP below.");
     return noChart($("#player-chart"));
   }
-  const select = $("#order"), count = shap.orders.length;
-  if (select.options.length !== count) select.replaceChildren(...shap.orders.map((_, k) => new Option(`${k + 1} of ${count}`, k)));
-  const order = shap.orders[select.value || 0], f = shap.scores[select.value || 0], n = order.length;
+  const chosenOrder = $("#order").selectedIndex;
+  const order = shap.orders[chosenOrder], f = shap.scores[chosenOrder], n = order.length;
   position = Math.min(position ?? Math.round(n * 0.4), 2 * n);
   $("#position").max = 2 * n;
   $("#position").value = position;
