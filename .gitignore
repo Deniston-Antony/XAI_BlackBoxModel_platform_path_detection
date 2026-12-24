@@ -1,5 +1,5 @@
 # The ADE20K photos are free to download, but not ours to redistribute
-data/
+/data/
 results/heatmaps/
 
 .venv/

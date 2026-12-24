@@ -2,6 +2,8 @@
 
 Explaining SegFormer-B0 with SHAP
 
+**[Try it in your browser](https://deniston-antony.github.io/XAI_BlackBoxModel_platform_path_detection/).** The website goes through every step with one photo. You can change the settings and run the real model there. Its code is in [website/](website/), separate from this project.
+
 **Question.** A vehicle or robot must not confuse road and sidewalk. SegFormer-B0 labels every pixel of a street photo. When it says "sidewalk", does it look at the surface itself, or at the surroundings such as cars, people and buildings? We treat the model as a black box (photo in, class scores out) and explain it from the outside with SHAP.
 
 **Answer.** It needs both, together:

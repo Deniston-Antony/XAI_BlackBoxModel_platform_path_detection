@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why does the model say “sidewalk”?</title>
+<meta name="description" content="An Explainable AI project you can try out: SegFormer-B0 labels a street photo, SHAP explains why it says sidewalk. Change every setting and run the real model in your browser.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/overpass.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="js/page.js"></script>
+</head>
+<body>
+
+<header class="bar">
+  <a class="home" href="#top">Why “sidewalk”?</a>
+  <nav aria-label="Steps">
+    <a href="#step1" aria-label="Step 1: Photo"><b>1</b><span>Photo</span></a>
+    <a href="#step2" aria-label="Step 2: Model"><b>2</b><span>Model</span></a>
+    <a href="#step3" aria-label="Step 3: Score"><b>3</b><span>Score</span></a>
+    <a href="#step4" aria-label="Step 4: SHAP"><b>4</b><span>SHAP</span></a>
+    <a href="#step5" aria-label="Step 5: Test"><b>5</b><span>Test</span></a>
+    <a href="#step6" aria-label="Step 6: Answer"><b>6</b><span>Answer</span></a>
+  </nav>
+  <button type="button" id="open-settings">Settings</button>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <div class="wrap">
+    <div class="intro">
+      <div>
+        <h1>Why does the model say “sidewalk”?</h1>
+        <p>A vehicle or robot must not confuse road and sidewalk. The model SegFormer-B0 labels every pixel of a street photo, but it does not say why. So we treat it as a black box: hide parts of the photo, ask again, and let SHAP work out how much each part counted.</p>
+        <p><b>The short answer: it needs both, the sidewalk and what surrounds it.</b> Over 30 photos, about a third of the credit goes to the sidewalk itself, a third to its edge, and a third to the rest of the scene.</p>
+      </div>
+      <div class="live" id="live">
+        <p id="live-text" role="status">You see results prepared with the Python project. To calculate with your own settings or photo, start the live model: the same SegFormer-B0, running inside this browser. It downloads 22 MB, once.</p>
+        <progress id="live-progress" max="1" value="0" aria-label="Progress" hidden></progress>
+        <p id="live-checks"></p>
+        <button type="button" class="primary" id="live-button" disabled>Start the live model</button>
+      </div>
+    </div>
+
+    <fieldset class="photos" id="photos">
+      <legend>Choose a photo and follow it through all six steps</legend>
+      <label class="own" for="own-photo">Use your own<input type="file" id="own-photo" accept="image/*"></label>
+    </fieldset>
+
+    <ol class="flow">
+      <li><a href="#step1"><small>Input</small><span class="frame"><canvas id="flow1" aria-hidden="true"></canvas></span><b>1. Photo</b><span id="flow1-out"></span></a></li>
+      <li><a href="#step2"><small>Process</small><span class="frame"><canvas id="flow2" aria-hidden="true"></canvas></span><b>2. Model</b><span id="flow2-out"></span></a></li>
+      <li><a href="#step3"><small>Process</small><span class="frame"><canvas id="flow3" aria-hidden="true"></canvas></span><b>3. Score and patches</b><span id="flow3-out"></span></a></li>
+      <li><a href="#step4"><small>Process</small><span class="frame"><canvas id="flow4" aria-hidden="true"></canvas></span><b>4. SHAP</b><span id="flow4-out"></span></a></li>
+      <li><a href="#step5"><small>Process</small><span class="frame"><span class="chart" id="flow5"></span></span><b>5. Test</b><span id="flow5-out"></span></a></li>
+      <li><a href="#step6"><small>Outcome</small><span class="frame"><canvas id="flow6" aria-hidden="true"></canvas></span><b>6. Answer</b><span id="flow6-out"></span></a></li>
+    </ol>
+  </div>
+</section>
+
+<section class="step" id="step1">
+  <div class="wrap">
+    <h2><span>1</span>A street photo goes in</h2>
+    <dl class="card">
+      <div><dt>Goal</dt><dd>Start from exactly the picture that the model gets.</dd></div>
+      <div><dt>Input</dt><dd>Any street photo.</dd></div>
+      <div><dt>How</dt><dd>Squeeze it to 512 × 512 pixels, the size the model was trained with, and normalise the colours.</dd></div>
+      <div><dt>Output</dt><dd>786,432 numbers: red, green and blue for every pixel.</dd></div>
+    </dl>
+    <div class="bench">
+      <figure>
+        <canvas id="photo" tabindex="0" role="img" aria-label="The photo as the model gets it"></canvas>
+        <figcaption class="read" id="photo-read">Point at the photo to see the numbers behind a pixel.</figcaption>
+        <p class="note" id="credit"></p>
+      </figure>
+      <div class="panel">
+        <h3>Which photos did the study use?</h3>
+        <div class="bars" id="funnel"></div>
+        <p>All come from ADE20K, a public set of photos in which people labelled every pixel. The five example photos on this page are free photos from Wikimedia Commons, because the terms of ADE20K do not clearly allow republishing its photos.</p>
+        <h3>Checks</h3>
+        <ul class="checks" data-step="1"></ul>
+      </div>
+    </div>
+    <details class="code" data-step="1"></details>
+  </div>
+</section>
+
+<section class="step" id="step2">
+  <div class="wrap">
+    <h2><span>2</span>The model labels every pixel</h2>
+    <dl class="card">
+      <div><dt>Goal</dt><dd>See what the black box answers, and whether it is good enough to be worth explaining.</dd></div>
+      <div><dt>Input</dt><dd>The 786,432 numbers from step 1.</dd></div>
+      <div><dt>How</dt><dd>SegFormer-B0 was trained on ADE20K. We never change it, we only ask it.</dd></div>
+      <div><dt>Output</dt><dd>For each of 128 × 128 cells, the probabilities of 150 classes. The most likely class is the label.</dd></div>
+    </dl>
+    <div class="bench">
+      <figure>
+        <div class="switch" role="radiogroup" aria-label="What the picture shows">
+          <label><input type="radio" name="view2" value="labels" checked>Labels</label>
+          <label><input type="radio" name="view2" value="photo">Photo</label>
+          <label><input type="radio" name="view2" value="certainty">Certainty</label>
+        </div>
+        <canvas id="labels" tabindex="0" role="img" aria-label="The labels of the model"></canvas>
+        <figcaption class="read" id="labels-read">Point at the picture to see what the model thinks there.</figcaption>
+      </figure>
+      <div class="panel">
+        <h3>What the model sees in this photo</h3>
+        <div class="bars" id="classes"></div>
+        <p class="note">Share of the photo. Click a class to see only this class.</p>
+        <h3>Checks</h3>
+        <ul class="checks" data-step="2"></ul>
+      </div>
+    </div>
+    <div class="study">
+      <div>
+        <h3>In the study: it finds 71% of the true sidewalk</h3>
+        <p>We compared the labels with those of people, on all 520 photos with road, sidewalk or path. The model is usable, but not perfect: it calls 15% of the true sidewalk “road”, which could send a vehicle onto it. “Path” is weak, so we explain “sidewalk”.</p>
+        <p class="read" id="confusion-read">Point at a number to see the pixels behind it.</p>
+      </div>
+      <div class="scroll"><table class="confusion" id="confusion"></table></div>
+    </div>
+    <details class="code" data-step="2"></details>
+  </div>
+</section>
+
+<section class="step" id="step3">
+  <div class="wrap">
+    <h2><span>3</span>One score to explain, and patches to hide</h2>
+    <dl class="card">
+      <div><dt>Goal</dt><dd>Turn the answer into one number, because SHAP can only share out a single number.</dd></div>
+      <div><dt>Input</dt><dd>The photo and its labels.</dd></div>
+      <div><dt>How</dt><dd>Region R is the area labelled “<span data-target></span>”. The score <var>f</var> is the mean probability of “<span data-target></span>” in R. The features are 50 to 100 patches that can be hidden.</dd></div>
+      <div><dt>Output</dt><dd>The score <var>f</var> for any mix of visible and hidden patches.</dd></div>
+    </dl>
+    <div class="bench">
+      <figure>
+        <div class="switch" role="radiogroup" aria-label="What the picture shows">
+          <label><input type="radio" name="view3" value="photo" checked>What the model gets</label>
+          <label><input type="radio" name="view3" value="labels">What it says now</label>
+        </div>
+        <canvas id="patches" tabindex="0" role="application" aria-label="The photo cut into patches. Arrow keys move, space hides or shows a patch"></canvas>
+        <figcaption class="read" id="patches-read"></figcaption>
+        <div class="buttons">
+          <button type="button" data-preset="all">Show all</button>
+          <button type="button" data-preset="none">Hide all</button>
+          <button type="button" data-preset="without">Hide region R</button>
+          <button type="button" data-preset="only">Only region R</button>
+          <button type="button" data-preset="random">Hide half at random</button>
+        </div>
+      </figure>
+      <div class="panel">
+        <h3>The score</h3>
+        <p class="big"><var>f</var> = <output id="f-now"></output></p>
+        <div class="meter" id="meter" aria-hidden="true"><span></span><i></i></div>
+        <p id="f-text" role="status"></p>
+        <h3>Settings of this step</h3>
+        <div class="setting">
+          <label for="TARGET"><code>TARGET</code>Class to explain</label>
+          <select id="TARGET"></select>
+          <p class="note" id="target-note" hidden>The model finds no “sidewalk” in this photo, so the page explains another class.</p>
+        </div>
+        <div class="setting">
+          <label for="N_SUPERPIXELS"><code>N_SUPERPIXELS</code>Patches to ask for</label>
+          <input type="range" id="N_SUPERPIXELS" min="10" max="200" step="5"><output for="N_SUPERPIXELS"></output>
+        </div>
+        <div class="setting">
+          <label for="HIDDEN_LOOK"><code>HIDDEN_LOOK</code>What a hidden patch shows</label>
+          <select id="HIDDEN_LOOK"><option value="blur">blur</option><option value="mean colour">mean colour</option></select>
+        </div>
+        <div class="setting">
+          <label for="BLUR_RADIUS"><code>BLUR_RADIUS</code>Strength of the blur, in pixels</label>
+          <input type="range" id="BLUR_RADIUS" min="2" max="60" step="2"><output for="BLUR_RADIUS"></output>
+        </div>
+        <h3>Checks</h3>
+        <ul class="checks" data-step="3"></ul>
+      </div>
+    </div>
+    <details class="code" data-step="3"></details>
+  </div>
+</section>
+
+<section class="step" id="step4">
+  <div class="wrap">
+    <h2><span>4</span>SHAP gives every patch its fair share</h2>
+    <dl class="card">
+      <div><dt>Goal</dt><dd>Find out how much each patch contributes to the score <var>f</var>.</dd></div>
+      <div><dt>Input</dt><dd>The score <var>f</var> and the patches from step 3.</dd></div>
+      <div><dt>How</dt><dd>Hide everything, then reveal the patches one by one in a random order. Each patch earns the change in <var>f</var> that it causes. Repeat with other orders and take the mean.</dd></div>
+      <div><dt>Output</dt><dd>One SHAP value per patch. Together they add up to the whole score.</dd></div>
+    </dl>
+
+    <h3 class="part">First by hand, with three players</h3>
+    <p>Put the patches into three groups: <b>on</b> region R, <b>at its edge</b>, and <b>away</b> from it. There are eight ways to show or hide them. The number under each photo is the model’s real answer. <b>Change any number</b> and see who earns more.</p>
+    <div class="coalitions" id="coalitions"></div>
+    <p>Now let the groups join one after the other. What a group earns depends on who is already there. So we take all six orders, and the mean is the Shapley value:</p>
+    <div class="scroll"><table class="orders" id="orders"></table></div>
+    <p class="read" id="orders-sum" role="status"></p>
+    <div class="buttons"><button type="button" id="orders-reset" hidden>Back to the model’s answers</button></div>
+
+    <h3 class="part">Then with all <span data-patches></span> patches</h3>
+    <p>There are about <span id="possible-orders"></span> possible orders, far too many to try. SHAP takes a random sample. Here is one of the <span data-orders></span> orders behind the heatmap below: first every patch appears, then every patch disappears again.</p>
+    <div class="bench">
+      <figure>
+        <canvas id="player" role="img" aria-label="The photo while its patches appear one by one"></canvas>
+      </figure>
+      <div class="panel">
+        <div class="player">
+          <button type="button" class="primary" id="play">Play</button>
+          <button type="button" id="step-back" aria-label="One step back">Back</button>
+          <button type="button" id="step-on" aria-label="One step on">Next</button>
+          <label for="order">Order <select id="order"></select></label>
+        </div>
+        <input type="range" id="position" min="0" max="140" value="0" aria-label="Position in the order">
+        <p class="read" id="player-text"></p>
+        <div class="chart" id="player-chart"></div>
+      </div>
+    </div>
+
+    <h3 class="part">The result: a heatmap</h3>
+    <div class="bench">
+      <figure>
+        <div class="switch" role="radiogroup" aria-label="What the picture shows">
+          <label><input type="radio" name="view4" value="heatmap" checked>Heatmap</label>
+          <label><input type="radio" name="view4" value="photo">Photo</label>
+        </div>
+        <canvas id="heatmap" tabindex="0" role="img" aria-label="Heatmap of the SHAP values"></canvas>
+        <div class="scale"><span>opposes “<span data-target></span>”</span><i></i><span>supports “<span data-target></span>”</span></div>
+        <figcaption class="read" id="heatmap-read">Point at a patch to see its SHAP value.</figcaption>
+      </figure>
+      <div class="panel">
+        <h3>The strongest patches</h3>
+        <div class="bars" id="strongest"></div>
+        <h3>Settings of this step</h3>
+        <div class="setting">
+          <label for="SHAP_EVALUATIONS"><code>SHAP_EVALUATIONS</code>Masked copies, at most</label>
+          <input type="range" id="SHAP_EVALUATIONS" min="200" max="3000" step="100"><output for="SHAP_EVALUATIONS"></output>
+        </div>
+        <div class="setting">
+          <label for="SEED"><code>SEED</code>Picks the random orders</label>
+          <input type="number" id="SEED" min="0" max="9999" step="1">
+        </div>
+        <div class="run" data-run="shap"></div>
+        <h3>Checks</h3>
+        <ul class="checks" data-step="4"></ul>
+      </div>
+    </div>
+    <div class="study">
+      <div>
+        <h3>In the study: two runs agree at 0.84</h3>
+        <p>A random sample means that two runs differ. We explained five pilot photos twice, with different random orders, and compared the two rankings of the patches. With 1,000 masked copies, Permutation SHAP reaches a rank correlation of 0.84. The better-known Kernel SHAP reaches only 0.62, so we use Permutation SHAP.</p>
+      </div>
+      <div>
+        <div class="legend" id="budget-legend"></div>
+        <div class="chart" id="budget"></div>
+      </div>
+    </div>
+    <details class="code" data-step="4"></details>
+  </div>
+</section>
+
+<section class="step" id="step5">
+  <div class="wrap">
+    <h2><span>5</span>Do the highlighted patches really matter?</h2>
+    <dl class="card">
+      <div><dt>Goal</dt><dd>A heatmap can look convincing and still be wrong. So test it.</dd></div>
+      <div><dt>Input</dt><dd>The SHAP values from step 4.</dd></div>
+      <div><dt>How</dt><dd>Hide the patches that SHAP ranks highest and measure how far <var>f</var> falls. Compare with hiding the “<span data-target></span>” first, and with random patches.</dd></div>
+      <div><dt>Output</dt><dd>The drop in <var>f</var> for the same hidden area.</dd></div>
+    </dl>
+    <div class="controls">
+      <div class="switch" role="radiogroup" aria-label="Kind of test">
+        <label><input type="radio" name="test" value="deletion" checked>Hide the top patches</label>
+        <label><input type="radio" name="test" value="insertion">Reveal the top patches</label>
+      </div>
+      <div class="setting">
+        <label for="HIDDEN_AREA"><code>HIDDEN_AREA</code><span id="area-name">Share of the photo to hide</span></label>
+        <input type="range" id="HIDDEN_AREA" min="0" max="1" step="0.05"><output for="HIDDEN_AREA"></output>
+      </div>
+    </div>
+    <div class="three">
+      <figure><canvas id="hide-shap" role="img" aria-label="The photo, patches chosen by SHAP"></canvas><figcaption><i style="background:#f47230"></i><b>SHAP’s patches first</b><span id="f-shap"></span></figcaption></figure>
+      <figure><canvas id="hide-region" role="img" aria-label="The photo, region R first"></canvas><figcaption><i style="background:#4d4d4d"></i><b>Region R first</b><span id="f-region"></span></figcaption></figure>
+      <figure><canvas id="hide-random" role="img" aria-label="The photo, random patches"></canvas><figcaption><i style="background:#8a8a8a"></i><b>Random patches</b><span id="f-random"></span></figcaption></figure>
+    </div>
+    <div class="bench">
+      <div>
+        <h3 id="curves-title"></h3>
+        <div class="legend" id="curves-legend"></div>
+        <div class="chart" id="curves"></div>
+        <p class="note" id="curves-hint">Click or drag in the chart to choose the area.</p>
+      </div>
+      <div class="panel">
+        <h3>Settings of this step</h3>
+        <div class="setting">
+          <label for="N_RANDOM"><code>N_RANDOM</code>Random orders to average</label>
+          <input type="range" id="N_RANDOM" min="1" max="30" step="1"><output for="N_RANDOM"></output>
+        </div>
+        <div class="run" data-run="curves"></div>
+        <h3>Checks</h3>
+        <ul class="checks" data-step="5"></ul>
+      </div>
+    </div>
+    <div class="study">
+      <div>
+        <h3 id="study-title"></h3>
+        <p id="study-text"></p>
+        <div class="scroll"><table class="numbers" id="study-table"></table></div>
+        <p class="note" id="study-note"></p>
+      </div>
+      <div>
+        <div class="legend" id="study-legend"></div>
+        <div class="chart" id="study-dots"></div>
+      </div>
+    </div>
+    <details class="code" data-step="5"></details>
+  </div>
+</section>
+
+<section class="step" id="step6">
+  <div class="wrap">
+    <h2><span>6</span>Surface or surroundings?</h2>
+    <dl class="card">
+      <div><dt>Goal</dt><dd>Answer the question: does the model use the sidewalk itself, or what is around it?</dd></div>
+      <div><dt>Input</dt><dd>The SHAP values and the labels.</dd></div>
+      <div><dt>How</dt><dd>Add up the credit for each kind of object. Then check without SHAP: hide region R itself, and a growing margin around it.</dd></div>
+      <div><dt>Output</dt><dd>Which objects carry the decision, and what is left of <var>f</var> without the sidewalk.</dd></div>
+    </dl>
+    <div class="bench">
+      <figure>
+        <div class="switch" role="radiogroup" aria-label="What is hidden">
+          <label><input type="radio" name="view6" value="without" checked>Hide region R</label>
+          <label><input type="radio" name="view6" value="only">Show only region R</label>
+        </div>
+        <canvas id="margin-picture" role="img" aria-label="The photo with region R hidden"></canvas>
+        <div class="setting" id="margin-setting">
+          <label for="margin">Margin around it that is hidden too</label>
+          <input type="range" id="margin" min="0" max="96" step="8" value="0"><output for="margin"></output>
+        </div>
+        <figcaption class="read" id="margin-read" role="status"></figcaption>
+        <div class="legend" id="margin-legend"></div>
+        <div class="chart" id="margin-chart"></div>
+        <div class="run" data-run="margins"></div>
+      </figure>
+      <div class="panel">
+        <h3>Where the credit falls in this photo</h3>
+        <div class="bars" id="objects"></div>
+        <p class="note">Part of the total credit, and in grey the share of the photo. The objects are the model’s own labels.</p>
+        <div class="bars" id="places"></div>
+        <h3>Checks</h3>
+        <ul class="checks" data-step="6"></ul>
+      </div>
+    </div>
+    <div class="study">
+      <div>
+        <h3>In the study: the sidewalk earns most, but only a third</h3>
+        <p>Here the objects come from human labels. The sidewalk covers 9% of the photos and earns 31% of the credit. Buildings and road follow. Vehicles and people add little, partly because they are small.</p>
+        <div class="bars" id="study-objects"></div>
+        <p class="note">Mean of 30 photos. The thin lines are 95% intervals.</p>
+      </div>
+      <div>
+        <h3>Without the sidewalk, 40 to 52% of the score is left</h3>
+        <p>The score almost disappears only when the strip around the sidewalk is hidden too. This holds for both ways of hiding.</p>
+        <div class="legend" id="study-margins-legend"></div>
+        <div class="chart" id="study-margins"></div>
+        <h3>On the sidewalk, at its edge, away from it: a third each</h3>
+        <div class="bars" id="study-places"></div>
+      </div>
+    </div>
+    <details class="code" data-step="6"></details>
+  </div>
+</section>
+
+<section class="answer">
+  <div class="wrap">
+    <h2>What we learned</h2>
+    <div class="findings">
+      <p><b>The surface alone is not enough.</b> With only the sidewalk visible, the score falls from 0.75 to between 0.03 and 0.06.</p>
+      <p><b>The surroundings alone go surprisingly far.</b> With the sidewalk hidden, the model still gives 0.30 to 0.39.</p>
+      <p><b>The surroundings that matter are close by.</b> Hide another 32 pixels around the sidewalk, and the score drops to 0.07.</p>
+      <p><b>The heatmaps can be trusted, within limits.</b> SHAP’s top patches beat random ones on all 30 photos. They do not clearly beat the obvious guess, the sidewalk itself.</p>
+    </div>
+    <div class="columns">
+      <div>
+        <h3>Limits</h3>
+        <ul>
+          <li>Half-hidden photos look unnatural, and the model never saw any in training. Part of every effect is its reaction to odd pictures. Try <code>HIDDEN_LOOK</code> in step 3.</li>
+          <li>SHAP values are estimates. Trust large differences between patches, not small ones.</li>
+          <li>We explain only photos where the model finds a sidewalk. This says nothing about the sidewalks it misses.</li>
+          <li>One small model and 30 photos. Other models may behave differently.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>The other half: LIME</h3>
+        <p>LIME, the second explainer of the project, answers the same question in another way: it fits a simple linear model to the masked copies. It can use the same photos, patches and score <var>f</var>, so the two heatmaps can be compared patch by patch.</p>
+        <h3>Do it yourself</h3>
+        <p>Change the settings here, then copy them into <code>config.py</code> and run the Python project with them.</p>
+        <div class="buttons"><button type="button" class="light" id="open-settings-2">Show my settings</button>
+        <a class="button light" href="https://github.com/Deniston-Antony/XAI_BlackBoxModel_platform_path_detection">The project on GitHub</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="wrap">
+  <p><b>Privacy.</b> Your own photo stays on your device. The live model is downloaded from Hugging Face, and the program that runs it from jsDelivr.</p>
+  <p><b>Sources.</b> Model: <a href="https://huggingface.co/nvidia/segformer-b0-finetuned-ade-512-512">SegFormer-B0</a> by NVIDIA, for research and evaluation only (<a href="https://arxiv.org/abs/2105.15203">Xie et al. 2021</a>), in the <a href="https://huggingface.co/Xenova/segformer-b0-finetuned-ade-512-512">browser version</a>. Data: <a href="https://ade20k.csail.mit.edu/">ADE20K</a> (<a href="https://arxiv.org/abs/1608.05442">Zhou et al. 2019</a>). SHAP: <a href="https://arxiv.org/abs/1705.07874">Lundberg and Lee 2017</a>. LIME: <a href="https://arxiv.org/abs/1602.04938">Ribeiro et al. 2016</a>. Typeface: <a href="https://github.com/RedHatOfficial/Overpass">Overpass</a>.</p>
+</footer>
+
+<dialog id="settings">
+  <form method="dialog">
+    <h2>Your settings</h2>
+    <p>These lines go into <code>config.py</code> of the Python project. Changed values are marked.</p>
+    <pre id="settings-code"></pre>
+    <p class="note" id="settings-note"></p>
+    <div class="buttons">
+      <button type="button" class="primary" id="copy-settings">Copy</button>
+      <button type="button" id="reset-settings">Back to the defaults</button>
+      <button>Close</button>
+    </div>
+  </form>
+</dialog>
+
+<noscript><p class="wrap">This page needs JavaScript, because it runs the whole project in your browser.</p></noscript>
+</body>
+</html>
